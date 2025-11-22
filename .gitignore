@@ -1,0 +1,7 @@
+# Binaries
+endoffile
+*.o
+*.out
+
+# System files
+.DS_Store
