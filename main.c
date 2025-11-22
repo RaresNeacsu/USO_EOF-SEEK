@@ -50,6 +50,6 @@ int main(int argc, char *argv[]) {
         }
         write(1,buffer,bytes_read);
         fprintf(stdout,"\n");
-        return 0;
     }
+    return 0;
 }
