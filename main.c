@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/wait.h>
+#include <sys/stat.h>
 #include <fcntl.h>
 #include <errno.h>
 
@@ -36,20 +37,20 @@ int main(int argc, char *argv[]) {
         else if(caz==-1)
         {
             perror("Eroare: Verificare EOF");     //Caz eroare EOF
-            return 0;
+            return 1;
         }
         bytes_read=read(0,buffer,4096);
         if(bytes_read==-1)
         {
             perror("Eroare: Citire");       //Caz eroare read
-            return 0;
+            return 1;
         }
         if(bytes_read==0)
         {
             break;
         }
         write(1,buffer,bytes_read);
-        fprintf(stdout,"\n");
+        //fprintf(stdout,"\n");
     }
     return 0;
 }
